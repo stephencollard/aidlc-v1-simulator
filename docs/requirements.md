@@ -1,6 +1,6 @@
 # Personal Project Management App — Requirements (Draft 1)
 
-Status: **Draft — under refinement. Nothing is being built yet.**
+Status: **Requirements settled (v1). Nothing is being built yet; next step is the build plan.**
 
 ## 1. Purpose
 
@@ -43,6 +43,13 @@ A single-user, local project management tool for tracking projects and issues, w
 | Look & feel | Linear-style: fast, dense, keyboard-first, clean dark/light themes |
 | Attachments | Images and file attachments supported on issues (stored on the volume) |
 | Dashboard | Cross-project dashboard to see all tasks and filter quickly; no reporting/burndown/time tracking |
+| Cross-project links | "Relates to" links may span projects |
+| Estimates | Hours |
+| Endpoint auth | None; localhost-only binding is sufficient |
+| Import | Not required |
+| Attachment limits | No maximum size; Copilot can list/read attachments via MCP |
+| Repo path | Plain-text path only; the app never reads the repo |
+| Dashboard views | Saved views supported |
 | Scale | <10 projects, <30 active issues each (small: no pagination/perf engineering needed beyond basics) |
 
 ## 4. Functional requirements
@@ -60,19 +67,19 @@ A single-user, local project management tool for tracking projects and issues, w
 - FR-I3: Move issue between stages (drag-and-drop in UI; tool call for Copilot).
 - FR-I4: Comments / activity log per issue (distinguishing "me" vs "Copilot" as author).
 - FR-I5: Filter, sort and full-text search (by project, stage, label, priority, text).
-- FR-I6: Due date and estimate (estimate unit TBC, e.g. points or t-shirt size).
+- FR-I6: Due date and estimate (estimate in hours).
 - FR-I7: Sub-issues: an issue may have sub-issues, one level deep only. Sub-issues can be staged/moved independently and show progress on the parent.
-- FR-I8: Links: "relates to" between any two issues (symmetric, across projects allowed? — see open questions).
+- FR-I8: Links: "relates to" between any two issues (symmetric; may cross projects).
 - FR-I9: "Ready for Copilot" flag on issues, toggleable in UI and via MCP; filterable.
 - FR-I10: Attach branch and PR links (URL, optional label/status) to an issue.
-- FR-I11: Attach images and files to issues and comments (drag/paste in the editor; inline image preview; download). Stored on the persistent volume with metadata in SQLite; size limit TBC.
+- FR-I11: Attach images and files to issues and comments (drag/paste in the editor; inline image preview; download). Stored on the persistent volume with metadata in SQLite; no size limit.
 - FR-I12: Soft delete: deleting moves an issue (and its sub-issues) to a Trash view, kept indefinitely, with restore and explicit "delete permanently".
 
 ### 4.3 UI
 - FR-U1: Kanban board per project (columns = stages), drag-and-drop.
 - FR-U2: List/table view with filters and sort.
 - FR-U3: Issue detail view/panel with Markdown editing and preview.
-- FR-U4: Dashboard: all issues across all projects in one view with fast, combinable filters (project, stage, priority, label, due date, ready-for-Copilot, has PR/branch) and text search; saved filters/views are a nice-to-have.
+- FR-U4: Dashboard: all issues across all projects in one view with fast, combinable filters (project, stage, priority, label, due date, ready-for-Copilot, has PR/branch) and text search; users can save, name, rename and delete filter views and open them from the sidebar.
 - FR-U5: Linear-inspired design: light + dark theme, command palette (Cmd+K), keyboard shortcuts for common actions (new issue, search, move stage), snappy optimistic updates.
 - FR-U7: Trash view with restore.
 - FR-U6: Activity feed showing recent changes, including those made by Copilot.
@@ -106,14 +113,7 @@ A single-user, local project management tool for tracking projects and issues, w
 
 *Resolved: frontend (TypeScript), per-project workflow, v1 issue extras, soft delete.*
 
-1. **Cross-project links**: may "relates to" links connect issues in different projects? (Assumed yes.)
-2. **Estimate unit**: points, t-shirt sizes, or hours?
-3. **Auth on the endpoint**: localhost-only binding is assumed sufficient — confirm.
-4. **Import**: do you need to import existing issues (GitHub Issues, CSV) at the start? (Not yet answered.)
-5. **Attachment limits**: any max file size, and should Copilot be able to read attachments (e.g. screenshots) via MCP? (Assumed yes.)
-6. **Repo path across the Podman VM**: the app only stores the path as text for Copilot, so no mount is needed — confirm that is enough (vs. the app reading repo info such as the current branch).
-7. **Saved filters**: do you want saved dashboard views, or just fast ad-hoc filters?
-8. **Interpretation check**: I read "one extra level" as sub-issues one level deep (no sub-sub-issues) and "beach links" as branch links — correct?
+None outstanding — all requirements questions are resolved.
 
 ## 8. Milestones (rough, to be refined after requirements are settled)
 
