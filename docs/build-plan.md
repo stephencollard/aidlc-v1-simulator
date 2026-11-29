@@ -1,4 +1,6 @@
-# Personal Project Management App — Build Plan (v1)
+# Flo — Build Plan (v1)
+
+Flo is the working name of the personal project management app described in [`requirements.md`](requirements.md).
 
 Companion to [`requirements.md`](requirements.md). Status: **plan only, nothing built yet.**
 
@@ -19,7 +21,7 @@ Companion to [`requirements.md`](requirements.md). Status: **plan only, nothing 
  │  127.0.0.1:7878 ──────────────┐        │
  │  Browser (Svelte SPA) ────────┤        │
  │ ┌──────── Podman machine VM ──▼──────┐ │
- │ │ container: pm-app                  │ │
+ │ │ container: flo                  │ │
  │ │  axum server                       │ │
  │ │   ├─ /            static Svelte SPA│ │
  │ │   ├─ /api/*       REST (JSON)      │ │
@@ -113,7 +115,8 @@ Resources: `projects`, `projects/:id/stages`, `projects/:id/labels`, `issues` (l
 | `add_work_link` / `remove_work_link` | Branch / PR links |
 | `add_link` / `remove_link` | "relates to" between issues, cross-project |
 | `list_attachments` / `get_attachment` / `add_attachment` | Read images/files (images returned as MCP image content, text files as text, others as base64 or a description), upload from Copilot |
-| `manage_stages` (create/rename/reorder/delete) | Optional; can be limited to UI if it proves risky |
+
+Stage management (create/rename/reorder/delete) is **UI-only** and deliberately not exposed over MCP; Copilot can read stages and move issues between them.
 
 Design rules: names and descriptions written for an LLM; issues addressed by human key (`WEB-12`); responses are compact structured JSON plus a short Markdown summary; errors are actionable ("stage 'Doing' not found; valid stages: …").
 Also provide one MCP **prompt**, `work_on_issue(key)`, that assembles issue context + project repo path + instructions to move the issue to In Progress, link the branch/PR, and comment a summary when done.
@@ -137,7 +140,7 @@ Cross-cutting: dark/light theme (system default), keyboard shortcuts (`C` new is
 ## 6. Packaging & running (Podman on macOS)
 
 - **Containerfile** (multi-stage): (1) Node stage builds the Svelte SPA; (2) Rust stage builds the release binary (dependency caching via `cargo-chef` or a dummy-build layer); (3) slim runtime (Debian-slim or distroless), non-root user, `/data` volume, healthcheck on `/healthz`. Native arm64 on Apple Silicon.
-- **compose.yaml**: one service `pm-app`, port `127.0.0.1:7878:7878`, named volume `pm-data:/data`, `restart: unless-stopped`.
+- **compose.yaml**: one service `flo`, port `127.0.0.1:7878:7878`, named volume `flo-data:/data`, `restart: unless-stopped`.
 - **Make targets**: `make up`, `make down`, `make logs`, `make backup`, `make restore`, `make dev` (hot-reload: `cargo watch` + Vite dev server proxying to the API).
 - Document: `podman machine init/start`, `podman compose up -d --build`, optional auto-start of the machine at login.
 - Known Podman-on-Mac considerations to check in M1: rootless port publishing to `127.0.0.1`, `podman compose` provider choice, named-volume location/export, machine restarts keeping the volume.
@@ -145,7 +148,7 @@ Cross-cutting: dark/light theme (system default), keyboard shortcuts (`C` new is
 ## 7. Repository layout (proposed)
 
 ```
-pm-app/                     # location TBC, see §10
+flo/                        # root of the new dedicated repository
   Containerfile
   compose.yaml
   Makefile
@@ -185,13 +188,13 @@ Milestones M4–M6 can overlap with M3 if work is split, but M0 → M1 → M2 �
 - **Lint/format**: `cargo fmt`, `cargo clippy -D warnings`, `eslint`, `prettier`, `svelte-check`.
 - **Manual Copilot checklist** run at M3 and M7.
 
-## 10. Decisions needed before M1
+## 10. Decisions (settled)
 
-1. **Where the code lives**: this repository currently holds an unrelated "Learning Lab" and archive. Options: (a) new subfolder `pm-app/` here; (b) a new dedicated repository (recommended — cleaner history, CI, and a distinct name).
-2. **App name** and project-key conventions (affects image name, volume name, docs).
-3. **Port** (default proposed: 7878).
-4. **Rust edition/MSRV and Node version** — default: latest stable Rust, current Node LTS.
-5. **Whether `manage_stages` is exposed to Copilot** (full CRUD was requested for issues; stage/project structure changes may be better left to the UI).
+1. **Code location**: a new dedicated repository (not this one, which holds the unrelated Learning Lab). This planning material (`requirements.md`, `build-plan.md`) is to be copied into the new repo's `docs/`.
+2. **App name**: **Flo** — image `flo`, compose service `flo`, volume `flo-data`, crate/binary `flo`.
+3. **Port**: **7878** (published as `127.0.0.1:7878`).
+4. **Stage management**: **UI-only**; not exposed to Copilot over MCP.
+5. Still defaulted, not discussed: latest stable Rust and current Node LTS.
 
 ## 11. Risks and mitigations
 

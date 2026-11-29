@@ -50,6 +50,9 @@ A single-user, local project management tool for tracking projects and issues, w
 | Attachment limits | No maximum size; Copilot can list/read attachments via MCP |
 | Repo path | Plain-text path only; the app never reads the repo |
 | Dashboard views | Saved views supported |
+| App name / port | Flo, port 7878 (bound to 127.0.0.1) |
+| Stage management | UI-only; Copilot cannot create/rename/reorder/delete stages |
+| Code location | New dedicated repository |
 | Scale | <10 projects, <30 active issues each (small: no pagination/perf engineering needed beyond basics) |
 
 ## 4. Functional requirements
