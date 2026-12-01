@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-DLC v1 Learning Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout idea: a calm three-panel studio. Lesson guide on the left, the project (files or the running app) in the middle, the AI assistant on the right. One red-outlined panel at a time shows where to look. */
@@ -513,6 +513,121 @@ kbd{font:600 0.75rem/1 var(--mono);border:1px solid var(--line);border-bottom-wi
 .mts b{font-weight:600;color:var(--accent);opacity:1}
 .m.me .mts{color:var(--panel);opacity:.6;text-align:right}.m.me .mts b{color:inherit}
 .m.term .mts{color:#9AA0A6;margin-top:0.25rem}.m.term .mts b{color:#F0898E}
+
+/* ================= Skins =================
+   Cosmetic only. The default skin is the original look (no data-skin attribute set).
+   Other skins override colours, fonts, borders and icons through [data-skin="..."] and never touch layout. */
+.skinsel{all:unset;position:relative;z-index:90;box-sizing:border-box;cursor:pointer;font:500 0.8125rem/1 var(--sans);padding:0.5rem 1.375rem 0.5rem 0.625rem;border-radius:0.5rem;border:1px solid rgba(241,242,243,.25);color:#F1F2F3;white-space:nowrap;
+  background:#2a2c31 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23F1F2F3'/%3E%3C/svg%3E") no-repeat right 0.5rem center}
+.skinsel:hover{background-color:#3a3d44}
+.skinsel:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.skinsel option{background:#2a2c31;color:#F1F2F3}
+
+:root[data-skin="cartoon"]{
+  --bg:#BDE8FF; --panel:#FFFFFF; --panel2:#FFF6DB; --ink:#1E2160; --muted:#5A5F9A; --line:#1E2160;
+  --accent:#FF3D81; --soft:#FFE0EC; --po:#E8205F; --eng:#2563EB; --pm:#00A884; --ux:#8B35E8; --arch:#F26B0F; --good:#14A44D; --warn:#E08A00; --bar:#5B3DF5;
+  --sans:'Nunito',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,Menlo,monospace; --disp:'Fredoka','Nunito',system-ui,sans-serif;
+  --bw:0.1875rem; --pop:0.25rem 0.25rem 0 #1E2160;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root[data-skin="cartoon"]:not([data-theme="light"]){
+  --bg:#1A1B4B; --panel:#272A73; --panel2:#303493; --ink:#FFF7E0; --muted:#B7BBFF; --line:#0C0D2E;
+  --accent:#FF5C9A; --soft:#5A2060; --po:#FF7AA8; --eng:#6FB1FF; --pm:#3DE0B5; --ux:#C79BFF; --arch:#FFA25C; --good:#4BE08A; --warn:#FFC53D; --bar:#2B1E94; --pop:0.25rem 0.25rem 0 #0C0D2E; color-scheme:dark;}}
+:root[data-skin="cartoon"][data-theme="dark"]{
+  --bg:#1A1B4B; --panel:#272A73; --panel2:#303493; --ink:#FFF7E0; --muted:#B7BBFF; --line:#0C0D2E;
+  --accent:#FF5C9A; --soft:#5A2060; --po:#FF7AA8; --eng:#6FB1FF; --pm:#3DE0B5; --ux:#C79BFF; --arch:#FFA25C; --good:#4BE08A; --warn:#FFC53D; --bar:#2B1E94; --pop:0.25rem 0.25rem 0 #0C0D2E; color-scheme:dark;}
+[data-skin="cartoon"] body{background:var(--bg) radial-gradient(circle at 1.25rem 1.25rem,rgba(255,255,255,.55) 0.125rem,transparent 0.1875rem) 0 0/2.25rem 2.25rem}
+[data-skin="cartoon"][data-theme="dark"] body{background-image:radial-gradient(circle at 1.25rem 1.25rem,rgba(255,255,255,.12) 0.125rem,transparent 0.1875rem)}
+@media (prefers-color-scheme:dark){[data-skin="cartoon"]:not([data-theme="light"]) body{background-image:radial-gradient(circle at 1.25rem 1.25rem,rgba(255,255,255,.12) 0.125rem,transparent 0.1875rem)}}
+[data-skin="cartoon"] h1,[data-skin="cartoon"] h2,[data-skin="cartoon"] h3,[data-skin="cartoon"] .brand,[data-skin="cartoon"] .big,[data-skin="cartoon"] .btn,[data-skin="cartoon"] .tb,[data-skin="cartoon"] .skinsel,[data-skin="cartoon"] .seg button,[data-skin="cartoon"] .k,[data-skin="cartoon"] .chipst,[data-skin="cartoon"] .move .lab,[data-skin="cartoon"] .own{font-family:var(--disp);letter-spacing:.01em}
+[data-skin="cartoon"] .k,[data-skin="cartoon"] .chipst,[data-skin="cartoon"] .move .lab,[data-skin="cartoon"] .own{font-weight:600}
+/* top bar */
+[data-skin="cartoon"] .top{border-bottom:var(--bw) solid #1E2160;background:linear-gradient(90deg,#5B3DF5,#8A3DF5 55%,#FF3D81)}
+[data-skin="cartoon"][data-theme="dark"] .top{background:linear-gradient(90deg,#2B1E94,#5B2BA8 55%,#B0246A)}
+@media (prefers-color-scheme:dark){[data-skin="cartoon"]:not([data-theme="light"]) .top{background:linear-gradient(90deg,#2B1E94,#5B2BA8 55%,#B0246A)}}
+[data-skin="cartoon"] .brand{font-size:1.125rem;font-weight:700}
+[data-skin="cartoon"] .brand i{background:#FFD23F;color:#1E2160;border:0.125rem solid #1E2160;border-radius:50%;width:1.875rem;height:1.875rem;font:700 1rem/1 var(--disp);box-shadow:0.125rem 0.125rem 0 #1E2160;transform:rotate(-8deg)}
+[data-skin="cartoon"] .dot{border:0.125rem solid rgba(255,255,255,.75);color:#fff;font-family:var(--disp);font-weight:600}
+[data-skin="cartoon"] .dot.done{background:#22C55E;border-color:#1E2160}
+[data-skin="cartoon"] .dot.now{background:#FFD23F;border-color:#1E2160;color:#1E2160;box-shadow:0 0 0 0.25rem rgba(255,210,63,.5)}
+[data-skin="cartoon"] .dot.view{outline-color:#FFD23F}
+[data-skin="cartoon"] .ph .pn,[data-skin="cartoon"] .now-name{color:#fff}
+[data-skin="cartoon"] .tb,[data-skin="cartoon"] .zoom{border:0.125rem solid #1E2160;border-radius:62.4375rem;background:#fff;color:#1E2160;box-shadow:0.125rem 0.125rem 0 #1E2160}
+[data-skin="cartoon"] .tb{padding:0.4375rem 0.75rem;font-weight:700}
+[data-skin="cartoon"] .tb:hover{background:#FFD23F}
+[data-skin="cartoon"] .tb:active,[data-skin="cartoon"] .btn:active{transform:translate(0.125rem,0.125rem);box-shadow:none}
+[data-skin="cartoon"] .tb[aria-pressed="true"]{background:#FFD23F;color:#1E2160}
+[data-skin="cartoon"] .zoom button{color:#1E2160;font-family:var(--disp)}
+[data-skin="cartoon"] .zoom button:hover:not(:disabled){background:#FFD23F}
+[data-skin="cartoon"] .zoom .zl{border-color:#1E2160;font-family:var(--mono)}
+[data-skin="cartoon"] .skinsel{background-color:#fff;color:#1E2160;border:0.125rem solid #1E2160;border-radius:62.4375rem;box-shadow:0.125rem 0.125rem 0 #1E2160;font-weight:700;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231E2160'/%3E%3C/svg%3E")}
+[data-skin="cartoon"] .skinsel:hover{background-color:#FFD23F}
+[data-skin="cartoon"] .skinsel option{background:#fff;color:#1E2160}
+[data-skin="cartoon"] .saber .blade{border-radius:0.25rem;width:0.25rem;box-shadow:none;background:#1E2160}
+[data-skin="cartoon"] #btn-theme[data-mode="dark"] .saber .blade{background:#1E2160}
+/* panels: chunky outlines, sticker shadows */
+[data-skin="cartoon"] .pane{border:var(--bw) solid #1E2160;border-radius:1.25rem;box-shadow:var(--pop)}
+[data-skin="cartoon"] .pane.attn,[data-skin="cartoon"] .composer.attn{box-shadow:var(--pop),0 0 0 0.25rem var(--accent)}
+[data-skin="cartoon"] .pane.working{box-shadow:var(--pop),0 0 0 0.25rem color-mix(in srgb,var(--muted) 55%,transparent)}
+[data-skin="cartoon"] .main{gap:0}
+[data-skin="cartoon"] .split::after{background:#1E2160;opacity:.5}
+[data-skin="cartoon"] .phd{border-bottom:0.125rem solid #1E2160;background:linear-gradient(#FFE9A8,#FFD23F);color:#1E2160}
+[data-skin="cartoon"][data-theme="dark"] .phd{background:linear-gradient(#4A3FC0,#3A2FA8);color:#FFF7E0}
+@media (prefers-color-scheme:dark){[data-skin="cartoon"]:not([data-theme="light"]) .phd{background:linear-gradient(#4A3FC0,#3A2FA8);color:#FFF7E0}}
+[data-skin="cartoon"] .phd h2{font-family:var(--disp);font-size:0.9375rem;font-weight:600}
+[data-skin="cartoon"] .g-foot,[data-skin="cartoon"] .composer,[data-skin="cartoon"] .tabs,[data-skin="cartoon"] .about,[data-skin="cartoon"] .exp{border-color:#1E2160}
+[data-skin="cartoon"] .g-foot,[data-skin="cartoon"] .composer{border-bottom-width:0.125rem}
+[data-skin="cartoon"] .exp{border-right-width:0.125rem}
+/* buttons and choices */
+[data-skin="cartoon"] .btn{border:0.125rem solid #1E2160;border-radius:62.4375rem;box-shadow:0.1875rem 0.1875rem 0 #1E2160;font-weight:700;color:#1E2160;background:#fff;transition:transform .1s,box-shadow .1s}
+[data-skin="cartoon"] .btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:0.25rem 0.25rem 0 #1E2160}
+[data-skin="cartoon"] .btn.primary{background:var(--accent);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+[data-skin="cartoon"] .btn.primary:hover{filter:none}
+[data-skin="cartoon"] .btn:disabled{box-shadow:none}
+[data-skin="cartoon"] .opt{border:0.125rem solid #1E2160;border-radius:1rem;box-shadow:0.125rem 0.125rem 0 #1E2160;transition:transform .1s}
+[data-skin="cartoon"] .opt:hover{border-color:#1E2160;transform:translateY(-2px) rotate(-.4deg);background:var(--soft)}
+[data-skin="cartoon"] .opt.no{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--panel))}
+[data-skin="cartoon"] .opt.ok{border-color:var(--good)}
+[data-skin="cartoon"] .seg{border:0.125rem solid #1E2160;border-radius:62.4375rem;background:#fff}
+[data-skin="cartoon"] .seg button{font-weight:600;color:#1E2160}
+[data-skin="cartoon"] .seg button[aria-pressed="true"]{background:#5B3DF5;color:#fff}
+[data-skin="cartoon"] .optline{border:0.125rem solid #1E2160;border-radius:62.4375rem;padding:1px 0.75rem}
+[data-skin="cartoon"] .optline.sel{background:var(--accent);border-color:#1E2160}
+/* guide content */
+[data-skin="cartoon"] .g-body h2{font-size:1.625rem;font-weight:700;color:var(--ink)}
+[data-skin="cartoon"] .idea{border:0.125rem solid #1E2160;border-left-width:0.5rem;border-left-color:var(--accent);border-radius:0.875rem;box-shadow:0.1875rem 0.1875rem 0 #1E2160}
+[data-skin="cartoon"] .box{border:0.125rem solid #1E2160;border-radius:0.875rem;background:var(--panel2)}
+[data-skin="cartoon"] .role{border-left-width:0.375rem;border-radius:0.25rem}
+[data-skin="cartoon"] .sdots i{height:0.5rem;border:0.125rem solid #1E2160;background:#fff}
+[data-skin="cartoon"] .sdots i.d{background:var(--good)}[data-skin="cartoon"] .sdots i.c{background:var(--accent)}
+[data-skin="cartoon"] .outs .tk{border-color:#1E2160;border-radius:50%}
+[data-skin="cartoon"] .move .lab{border-radius:62.4375rem;padding:0.375rem 0.75rem}
+[data-skin="cartoon"] .moves li::before{border:0.125rem solid #1E2160;background:#FFD23F;color:#1E2160;font-family:var(--disp)}
+[data-skin="cartoon"] .stnote{border:0.125rem solid #1E2160;border-left-width:0.5rem;border-left-color:var(--accent);border-radius:0.875rem}
+/* files and code */
+[data-skin="cartoon"] .frow{border-radius:62.4375rem}
+[data-skin="cartoon"] .frow.cur{background:#FFD23F;color:#1E2160}
+[data-skin="cartoon"] .tab.cur{box-shadow:inset 0 0.25rem 0 var(--accent);background:var(--panel);font-weight:700}
+[data-skin="cartoon"] .ln.add{background:color-mix(in srgb,var(--good) 20%,transparent)}
+[data-skin="cartoon"] .mk.n,[data-skin="cartoon"] .mk.m{border-radius:62.4375rem;padding:0.125rem 0.375rem}
+/* chat */
+[data-skin="cartoon"] .m{border:0.125rem solid #1E2160;border-radius:1.125rem;box-shadow:0.125rem 0.125rem 0 #1E2160}
+[data-skin="cartoon"] .m.ai{border-top-left-radius:0.25rem;background:#fff;color:#1E2160}
+[data-skin="cartoon"][data-theme="dark"] .m.ai{background:var(--panel2);color:var(--ink)}
+@media (prefers-color-scheme:dark){[data-skin="cartoon"]:not([data-theme="light"]) .m.ai{background:var(--panel2);color:var(--ink)}}
+[data-skin="cartoon"] .m.ai.ask{border:0.1875rem solid var(--rc,var(--accent))}
+[data-skin="cartoon"] .m.me{background:#5B3DF5;color:#fff;border-top-right-radius:0.25rem}
+[data-skin="cartoon"] .m.term{background:#1E2160;color:#FFF7E0}
+[data-skin="cartoon"] .sugg{border:0.125rem dashed #1E2160;border-radius:0.875rem}
+/* popups, toast, overlay */
+[data-skin="cartoon"] .pop{border:var(--bw) solid #1E2160;border-radius:1.25rem;box-shadow:var(--pop)}
+[data-skin="cartoon"] .bcard{border:0.125rem solid #1E2160;border-radius:0.875rem}
+[data-skin="cartoon"] #toast{background:#FFD23F;color:#1E2160;border:0.125rem solid #1E2160;box-shadow:0.1875rem 0.1875rem 0 #1E2160;font-family:var(--disp);font-weight:600}
+[data-skin="cartoon"] .startc{border:var(--bw) solid #1E2160;border-radius:1.5rem;box-shadow:0.5rem 0.5rem 0 #1E2160}
+[data-skin="cartoon"] .veil{background:color-mix(in srgb,#5B3DF5 55%,transparent)}
+[data-skin="cartoon"] .big{color:var(--accent)}
+[data-skin="cartoon"] .person,[data-skin="cartoon"] .rc{border-width:0.125rem}
 </style>
 </head>
 <body data-pane="guide">
@@ -522,6 +637,7 @@ kbd{font:600 0.75rem/1 var(--mono);border:1px solid var(--line);border-bottom-wi
   <div class="tools">
     <button class="tb hide-s" id="btn-badges" title="Badges you have earned">Badges</button>
     <button class="tb" id="btn-help" title="How to use the lab. Shortcut: ?">Help</button>
+    <select class="skinsel" id="skin-sel" aria-label="Skin (visual style)" title="Skin: change the look of the lab. Content stays the same."><option value="default">Skin: Default</option><option value="cartoon">Skin: Cartoon</option></select>
     <button class="tb" id="btn-theme"><span class="saber" aria-hidden="true"><i class="blade"></i><i class="hilt"></i></span><span id="theme-txt">Dark mode</span></button>
     <span class="zoom hide-s" role="group" aria-label="Text and app size"><button id="zoom-out" aria-label="Make everything smaller" title="Smaller">−</button><button class="zl" id="zoom-reset" title="Back to the automatic size">100%</button><button id="zoom-in" aria-label="Make everything larger" title="Larger">+</button></span>
     <button class="tb hide-s" id="btn-restart">Restart</button>
@@ -1250,10 +1366,18 @@ const STEPS = [
 ];
 const stageSteps = id => STEPS.map((s,i)=>({s,i})).filter(o=>o.s.stage===id && live(o.i));
 
+/* Skin icon sets. Only the icons change; names, order and meaning of everything stay the same. */
+const SKINS = {
+  default:{label:'Default', mark:'AI', medal:'🏅', badges:{}},
+  cartoon:{label:'Cartoon', mark:'★', medal:'🏆', badges:{intent:'🎈',first:'🕵️',constraint:'🧩',fact:'🔍',editor:'🖍️',plan:'🗺️',gap:'🧸',tester:'🎲',ship:'🛸'}}
+};
+let skin = 'default';
+const SK = () => SKINS[skin] || SKINS.default;
+const bico = b => SK().badges[b[0]] || b[1];
 const BADGES = [['intent','🎯','Clear intent','Chose an intent that states the outcome, first time.'],['first','👀','Saw the problem','Ran the product and watched the fraud slip through.'],['constraint','🔎','Constraint spotter','Found the fact that limits the design, first time.'],['fact','🧐','Fact checker','Caught a wrong fact in the AI\'s summary before approving it.'],['editor','✏️','Sharp editor','Made a vague acceptance criterion testable.'],['plan','📋','Plan checker','Caught a build step that broke a requirement.'],['gap','🧪','Gap finder','Spotted an acceptance criterion with no test.'],['tester','🧭','Edge-case tester','Tried all four applicants in your build.'],['ship','🚀','Shipped','Took the change all the way to production.']];
 let toastT;
-function badge(id, instant){ if (!id||S.badges[id]) return; S.badges[id]=true; if (instant) return; const b=BADGES.find(x=>x[0]===id), t=document.getElementById('toast'); t.textContent=`${b[1]} Badge earned: ${b[2]}`; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{ t.hidden=true; }, 3400); }
-const badgesHTML = () => `<b>Badges: ${BADGES.filter(b=>S.badges[b[0]]).length} of ${BADGES.length}</b>`+BADGES.map(b=>`<div class="bcard ${S.badges[b[0]]?'on':''}"><span class="e">${b[1]}</span><div><b>${b[2]}</b><p>${b[3]}</p></div></div>`).join('');
+function badge(id, instant){ if (!id||S.badges[id]) return; S.badges[id]=true; if (instant) return; const b=BADGES.find(x=>x[0]===id), t=document.getElementById('toast'); t.textContent=`${bico(b)} Badge earned: ${b[2]}`; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{ t.hidden=true; }, 3400); }
+const badgesHTML = () => `<b>Badges: ${BADGES.filter(b=>S.badges[b[0]]).length} of ${BADGES.length}</b>`+BADGES.map(b=>`<div class="bcard ${S.badges[b[0]]?'on':''}"><span class="e">${bico(b)}</span><div><b>${b[2]}</b><p>${b[3]}</p></div></div>`).join('');
 const GLOSS = {'non-functional requirements':'How well something must work, such as speed, privacy and security. Not what it does.','acceptance criteria':'The conditions that must be true for a story to count as done. Each one should be testable.','reverse engineering':'The stage where the AI reads existing code and writes down how the product works.','execution plan':'The AI\'s list of which stages will run and which are skipped, with a reason for each.','approval gate':'A point where the AI stops and waits for a person to approve before it continues.','question file':'A file where the AI writes its questions. Each has options and an [Answer]: tag for the team to fill in.','unit of work':'A group of stories that is designed, built and tested together.','user stories':'Short descriptions of what a user needs, each with acceptance criteria.','reason code':'A short code the product returns to explain part of a risk score.','traceability':'Being able to follow a line from the intent to a requirement, a story and a passing test.','rule files':'Plain-text files in the project that tell the AI assistant how to work.','brownfield':'A change to a product that already has code.','greenfield':'A brand-new product with no existing code.','audit log':'The file where every request, answer and approval is recorded.','construction':'The second phase: design and build each unit, then test everything together.','inception':'The first phase: agree what to build, and why.','personas':'Short descriptions of the people a product is for.','adaptive':'The workflow only runs the stages a piece of work needs.','intent':'A short statement of the outcome you want. It starts the workflow.'};
 const GRE = new RegExp('\\b('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join('|')+')\\b','i');
 // Underline the first use of each glossary term in the guide, so a learner can hover or tap for its meaning.
@@ -1452,7 +1576,7 @@ function summaryHTML(){ const made=Object.keys(S.files).filter(p=>S.files[p].sta
   <div class="box"><b>One month in production</b><p style="color:var(--muted)">What your decisions led to. The figures are made up for training.</p>${outcomeCards(outcome())}</div>
   <div class="box"><b>What would have changed</b><p style="color:var(--muted)">The same month, if one decision had gone the other way.</p>${whatIfHTML()}</div>
   <div class="box"><b>Mistakes in the AI's drafts: you caught ${FLAWS.filter(f=>S.changes[f[0]]).length} of ${FLAWS.length}</b>${flawsHTML()}</div>
-  <div class="box"><b>Badges: ${BADGES.filter(b=>S.badges[b[0]]).length} of ${BADGES.length}</b><div class="bgrid">${BADGES.map(b=>`<span class="bchip ${S.badges[b[0]]?'on':''}" title="${b[3]}">${b[1]} ${b[2]}</span>`).join('')}</div></div>
+  <div class="box"><b>Badges: ${BADGES.filter(b=>S.badges[b[0]]).length} of ${BADGES.length}</b><div class="bgrid">${BADGES.map(b=>`<span class="bchip ${S.badges[b[0]]?'on':''}" title="${b[3]}">${bico(b)} ${b[2]}</span>`).join('')}</div></div>
   <div class="box"><b>The 13 stages of AI-DLC v1, and what happened to each</b>${stageMapHTML()}</div>
   <div class="cards">${Object.entries({po:'From writing tickets to setting intent and making fast decisions.',ux:'From designing screens up front to shaping personas, stories and how results appear, then testing the real thing early.',arch:'From drawing designs to setting guardrails, checking the AI understands the system, and approving quality requirements.',eng:'From writing most of the code to steering and verifying the AI that writes it.',pm:'From tracking tasks to owning the plan, risks and dependencies, and unblocking decisions.'}).map(([k,t])=>`<div class="box role" style="--rc:var(--${k});border-left-width:0.25rem"><b>${ROLES[k]}</b><p>${t}</p></div>`).join('')}</div>
   <div class="box v2box"><span class="k">Looking ahead</span><h3 style="font-size:1.25rem">What changes in AI-DLC v2</h3>
@@ -1532,7 +1656,7 @@ function renderGuide(){ const el=document.getElementById('pane-guide'); const st
 }
 function renderTop(){ const cs=curStage(), vs=SI[STEPS[S.view].stage]; const groups=['Start','Inception','Construction','Operations'];
   document.getElementById('stepper').innerHTML=groups.map(g=>`<div class="ph"><span class="pn">${g}</span><div class="ds">${STAGES.map((s,i)=>{ if (s.phase!==g) return ''; const sk=!!(s.skip&&s.skip()&&S.files[P.plan]), dn=S.done||i<cs, nm=s.name+(sk?' (skipped for this change)':''); return `<button class="dot ${sk?'skip':dn?'done':i===cs?'now':''} ${i===vs&&vs!==cs?'view':''}" data-stage="${i}" title="${s.n&&!s.ph?s.n+'. ':''}${nm}" aria-label="${nm}">${sk?'–':dn?'✓':s.ph?'•':s.n||'•'}</button>`; }).join('')}</div></div>`).join('')+`<button class="now-name" id="btn-stages" aria-haspopup="true" title="See all the stages">${S.done?'Complete':`<span class="sn">${STAGES[cs].ph?'':STAGES[cs].n?`Stage ${STAGES[cs].n} of 13 · `:''}</span>${STAGES[cs].name}`} ▾</button>`;
-  document.getElementById('btn-badges').textContent=`🏅 ${BADGES.filter(b=>S.badges[b[0]]).length}/${BADGES.length}`;
+  document.getElementById('btn-badges').textContent=`${SK().medal} ${BADGES.filter(b=>S.badges[b[0]]).length}/${BADGES.length}`;
   fitTop();
 }
 function stagesHTML(){ const cs=curStage(), planned=!!S.files[P.plan]; let out='<b>The stages of AI-DLC v1</b>';
@@ -1643,6 +1767,14 @@ let sheathing=false;
 document.getElementById('btn-theme').addEventListener('click', e=>{ if (sheathing) return; const b=e.currentTarget; sheathing=true; b.classList.add('sheath');
   setTimeout(()=>{ const t=isDark()?'light':'dark'; document.documentElement.dataset.theme=t; try { localStorage.setItem('aidlc-lab-theme', t); } catch(e){} themeLabel(); b.classList.remove('sheath'); sheathing=false; }, reduce?0:300); });
 themeLabel();
+/* Skins: pick a look from the dropdown. Cosmetic only, remembered in this browser. */
+function applySkin(k, keep){ skin = SKINS[k] ? k : 'default';
+  if (skin==='default') delete document.documentElement.dataset.skin; else document.documentElement.dataset.skin = skin;
+  const sel=document.getElementById('skin-sel'); if (sel) sel.value=skin;
+  const m=document.querySelector('.brand i'); if (m) m.textContent=SK().mark;
+  if (!keep){ try { localStorage.setItem('aidlc-lab-skin', skin); } catch(e){} try { renderAll(); } catch(e){} } }
+document.getElementById('skin-sel').addEventListener('change', e=>applySkin(e.target.value));
+try { applySkin(localStorage.getItem('aidlc-lab-skin')||'default', true); } catch(e){ applySkin('default', true); }
 /* The three panels can be resized by dragging the handles between them. Widths are remembered in this browser. */
 const mainEl=document.querySelector('.main'), PKEY='aidlc-lab-panes-rem';
 const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
